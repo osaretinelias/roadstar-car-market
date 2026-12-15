@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Stock lives in `src/lib/cars.ts` and business contact details in `src/lib/business.ts`; pages read from them and never hard-code a car, price or contact detail. Why: one place to update.
+- Money and distance are formatted only through the helpers in `src/lib/cars.ts`. Why: the currency is set in one place.
+- Enquiries are written only by the `sendEnquiry` server function with the admin client; the `enquiries` table has no public access. Why: visitor details must stay private.
+- Design tokens (`night`, `charge`, `charge-ink`, fonts) are defined in `src/styles.css`; components use them, never raw colours.
