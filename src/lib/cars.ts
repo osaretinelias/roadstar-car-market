@@ -6,6 +6,14 @@ import teslaModel3 from "@/assets/cars/tesla-model-3.jpg";
 import toyotaPrius from "@/assets/cars/toyota-prius.jpg";
 import rav4Hybrid from "@/assets/cars/toyota-rav4-hybrid.jpg";
 import vwId4 from "@/assets/cars/volkswagen-id4.jpg";
+import bmwI3Video from "@/assets/cars/videos/bmw-i3.mp4.asset.json";
+import konaElectricVideo from "@/assets/cars/videos/hyundai-kona-electric.mp4.asset.json";
+import kiaENiroVideo from "@/assets/cars/videos/kia-e-niro.mp4.asset.json";
+import nissanLeafVideo from "@/assets/cars/videos/nissan-leaf.mp4.asset.json";
+import teslaModel3Video from "@/assets/cars/videos/tesla-model-3.mp4.asset.json";
+import toyotaPriusVideo from "@/assets/cars/videos/toyota-prius.mp4.asset.json";
+import rav4HybridVideo from "@/assets/cars/videos/toyota-rav4-hybrid.mp4.asset.json";
+import vwId4Video from "@/assets/cars/videos/volkswagen-id4.mp4.asset.json";
 
 export type Fuel = "electric" | "hybrid";
 export type BodyStyle = "Hatchback" | "Saloon" | "SUV";
@@ -31,6 +39,8 @@ export type Car = {
   summary: string;
   features: string[];
   image: string;
+  /** Short clip of the car, shown with the photo as its still. */
+  video: string;
 };
 
 // The stock list. Northgate Motors sells only electric and hybrid cars.
@@ -53,6 +63,7 @@ export const cars: Car[] = [
       "A quick, quiet saloon with a long range and a cabin built around one big screen. Easy to live with on long trips.",
     features: ["Glass roof", "Heated front seats", "Fast charging", "Adaptive cruise control"],
     image: teslaModel3,
+    video: teslaModel3Video.url,
   },
   {
     slug: "2022-volkswagen-id4",
@@ -72,6 +83,7 @@ export const cars: Car[] = [
       "A roomy family SUV with the longest range on our forecourt and a big, flat-floored cabin.",
     features: ["Large boot", "Reversing camera", "Fast charging", "Wireless phone mirroring"],
     image: vwId4,
+    video: vwId4Video.url,
   },
   {
     slug: "2021-toyota-rav4-hybrid",
@@ -90,6 +102,7 @@ export const cars: Car[] = [
       "A tough, practical SUV that charges its own battery as you drive. No plug needed, far fewer fuel stops.",
     features: ["All-wheel drive", "Roof rails", "Reversing camera", "Lane keeping assist"],
     image: rav4Hybrid,
+    video: rav4HybridVideo.url,
   },
   {
     slug: "2021-hyundai-kona-electric",
@@ -109,6 +122,7 @@ export const cars: Car[] = [
       "A compact SUV that goes a long way on a charge and is small enough to park anywhere in town.",
     features: ["Heated seats", "Reversing camera", "Fast charging", "Keyless entry"],
     image: konaElectric,
+    video: konaElectricVideo.url,
   },
   {
     slug: "2020-kia-e-niro",
@@ -128,6 +142,7 @@ export const cars: Car[] = [
       "A sensible, spacious crossover with a generous range and room for the whole family and their bags.",
     features: ["Large boot", "Adaptive cruise control", "Fast charging", "Parking sensors"],
     image: kiaENiro,
+    video: kiaENiroVideo.url,
   },
   {
     slug: "2019-toyota-prius",
@@ -146,6 +161,7 @@ export const cars: Car[] = [
       "The hybrid that started it all. Sips fuel in traffic, never needs plugging in and is known for lasting.",
     features: ["Reversing camera", "Climate control", "Bluetooth", "Cruise control"],
     image: toyotaPrius,
+    video: toyotaPriusVideo.url,
   },
   {
     slug: "2019-bmw-i3",
@@ -165,6 +181,7 @@ export const cars: Car[] = [
       "A small, nippy city car with a light, airy cabin and a turning circle that makes tight streets easy.",
     features: ["Navigation", "Parking sensors", "Fast charging", "Heated seats"],
     image: bmwI3,
+    video: bmwI3Video.url,
   },
   {
     slug: "2020-nissan-leaf",
@@ -184,6 +201,7 @@ export const cars: Car[] = [
       "An easy first electric car: simple to drive, cheap to run and comfortable for five on the daily commute.",
     features: ["One-pedal driving", "Reversing camera", "Fast charging", "Phone mirroring"],
     image: nissanLeaf,
+    video: nissanLeafVideo.url,
   },
 ];
 

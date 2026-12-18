@@ -9,6 +9,10 @@ describe("stock", () => {
     for (const car of cars) expect(["electric", "hybrid"]).toContain(car.fuel);
   });
 
+  it("has a short video for every car", () => {
+    for (const car of cars) expect(car.video).toMatch(/\.mp4$/);
+  });
+
   it("shows prices in US dollars", () => {
     expect(formatPrice(28900)).toBe("$28,900");
   });

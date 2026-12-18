@@ -3,8 +3,9 @@ import { ArrowRight, BatteryCharging, Fuel, Leaf, PlugZap, ShieldCheck } from "l
 
 import heroImage from "@/assets/hero-charging.jpg";
 import { CarCard } from "@/components/car-card";
+import { CarVideo } from "@/components/car-video";
 import { Button } from "@/components/ui/button";
-import { cars, filterCars } from "@/lib/cars";
+import { cars, carTitle, filterCars, formatPrice } from "@/lib/cars";
 
 const description =
   "Northgate Motors sells checked electric and hybrid cars. Browse our stock and send an enquiry about the car you like.";
@@ -108,6 +109,28 @@ function Index() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((car) => (
             <CarCard key={car.slug} car={car} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <p className="text-sm font-semibold uppercase tracking-widest text-charge-ink">
+          Short videos
+        </p>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Take a closer look</h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.slice(0, 3).map((car) => (
+            <div key={car.slug}>
+              <CarVideo car={car} className="rounded-2xl" />
+              <Link
+                to="/cars/$slug"
+                params={{ slug: car.slug }}
+                className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 font-semibold hover:text-charge-ink"
+              >
+                <span className="min-w-0 truncate">{carTitle(car)}</span>
+                <span className="font-display">{formatPrice(car.price)}</span>
+              </Link>
+            </div>
           ))}
         </div>
       </section>

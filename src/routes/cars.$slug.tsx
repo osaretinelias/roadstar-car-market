@@ -8,6 +8,7 @@ import {
 import { ArrowLeft, Check } from "lucide-react";
 
 import { CarCard } from "@/components/car-card";
+import { CarVideo } from "@/components/car-video";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { cars, carTitle, formatKm, formatPrice, fuelLabel, getCar } from "@/lib/cars";
 
@@ -99,14 +100,7 @@ function CarPage() {
 
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <div>
-          <img
-            src={car.image}
-            alt={`${title} in ${car.colour.toLowerCase()}`}
-            fetchPriority="high"
-            width={1200}
-            height={900}
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
+          <CarVideo car={car} priority className="rounded-3xl" />
           <div className="mt-8">
             <h2 className="text-2xl font-bold">About this car</h2>
             <p className="mt-3 text-lg text-muted-foreground">{car.summary}</p>
